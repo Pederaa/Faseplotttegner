@@ -9,12 +9,13 @@ from sympy.core.numbers import Number
 import sympy
 
 from zeroes import zeroes
-
 import numpy as np
 
 class plotter:
-    def __init__(self) -> None:
-        pass
+    def __init__(self, dim=(1,1)) -> None:
+        self.dim = dim
+        self.fig, self.ax = plt.subplots(dim[0], dim[1])
+
 
     def getRanges(self, zeroes):
         if len(zeroes) == 0:
@@ -66,7 +67,10 @@ class plotter:
         return x_range, y_range      
     
     
-    def draw(self, equations, symbols, linetype="arrows", x_range=None, y_range=None):
+    def draw(self, equations, symbols, pos=(1,1), linetype="arrows", x_range=None, y_range=None):
+        if 0 > pos[0] or pos[0] >= self.dim[0] or 0 > pos[1] or pos[1] >= self.dim[1]:
+            raise ValueError(f"Position not accepted: {pos}, dimensions: {self.dim}")
+
         Ndim = equations.len()
         if Ndim != len(symbols):
             raise ValueError(f"Number of equations does not match symbols: {Ndim} != {len(symbols)}")
@@ -75,7 +79,7 @@ class plotter:
              print("One dimensions is work in progress")
 
         elif Ndim == 2:
-            self.draw2D(equations, symbols, linetype=linetype, x_range=x_range, y_range=y_range)
+            self.draw2D(equations, symbols, pos=pos, linetype=linetype, x_range=x_range, y_range=y_range)
         
         elif Ndim == 3:
             print("Three dimensions is work in progress")
@@ -84,7 +88,7 @@ class plotter:
             raise ValueError(f"Cannot visualize {Ndim} dimensions")
         
 
-    def draw2D(self, equations, symbols, linetype="arrows", x_range=None, y_range=None):
+    def draw2D(self, equations, symbols, pos=(1,1), linetype="arrows", x_range=None, y_range=None):
         zeros = zeroes() 
         z = zeros.getZeros(equations, symbols)
 
@@ -115,15 +119,13 @@ class plotter:
         # dx, dy = dx/magnitude, dy/magnitude
 
         # Draw the graph
-        fig, ax = plt.subplots()
-
         x_zeroes = [float(p[0]) for p in z]
         y_zeroes = [float(p[1]) for p in z]
-        plt.scatter(x_zeroes, y_zeroes, marker='o', c="Red", s=50)
+        self.ax[pos[0], pos[1]].scatter(x_zeroes, y_zeroes, marker='o', c="Red", s=50)
 
         match linetype:
             case "arrows":
-                q = ax.quiver(xGrid, yGrid, dx, dy, magnitude, pivot='mid', scale_units='xy', scale=40/(x_range[1]-x_range[0]), cmap='inferno')
+                q = self.ax[pos[0], pos[1]].quiver(xGrid, yGrid, dx, dy, magnitude, pivot='mid', scale_units='xy', scale=40/(x_range[1]-x_range[0]), cmap='inferno')
                 plt.colorbar(q)
 
             case "lines":
@@ -138,12 +140,13 @@ class plotter:
                 pass
         
         # Plots everytning in a plot
-        ax.set_xlim(x_range)
-        ax.set_ylim(y_range)
-        plt.xlabel('x')
-        plt.ylabel('y')
-        plt.title('Phase portrait')
+        self.ax[pos[0], pos[1]].set_xlim(x_range)
+        self.ax[pos[0], pos[1]].set_ylim(y_range)
+        self.ax[pos[0], pos[1]].set_xlabel('x')
+        self.ax[pos[0], pos[1]].set_ylabel('y')
+        self.ax[pos[0], pos[1]].set_title('Phase portrait')
+        self.ax[pos[0], pos[1]].grid(True)
 
-        plt.grid(True)
-        #ax.legend()
+
+    def show(self):
         plt.show()
