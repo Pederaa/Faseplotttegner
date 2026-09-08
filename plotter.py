@@ -56,10 +56,11 @@ class plotter:
             x_range[1] += (y_width - x_width)/2
             x_width = y_width
 
-        x_range[0] = float(x_range[0])
-        x_range[1] = float(x_range[1])
-        y_range[0] = float(y_range[0])
-        y_range[1] = float(y_range[1])
+        margin = 1.4
+        x_range[0] = float(x_range[0])*margin
+        x_range[1] = float(x_range[1])*margin
+        y_range[0] = float(y_range[0])*margin
+        y_range[1] = float(y_range[1])*margin
 
         x_width = abs(x_range[1] - x_range[0])
         y_width = abs(y_range[1] - y_range[0])
@@ -98,7 +99,7 @@ class plotter:
         if y_range == None:
             y_range = y_range_frome_zeros
 
-        n = 20
+        n = 40
         xGrid, yGrid = np.meshgrid(np.linspace(x_range[0], x_range[1], n), 
                             np.linspace(y_range[0], y_range[1], n)
                     )
