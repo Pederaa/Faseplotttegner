@@ -48,14 +48,11 @@ def classify_zero(zero, system, symbols):
 
     # Find the eigenvalues
     eigenvalues_dict = J.eigenvals()
-    print(eigenvalues_dict.items())
     eigenvalues = []
     for eigenvalue, mulitplicity in eigenvalues_dict.items():
         for _ in range(mulitplicity):
             eigenvalues.append(eigenvalue)
     
-    
-    print(eigenvalues)
 
     # Identify type of zero from eigenvalues
     zero_type = "Undefined"
@@ -64,7 +61,6 @@ def classify_zero(zero, system, symbols):
     negative = False
 
     for eigenvalue in eigenvalues:
-        print(f"Value {re(eigenvalue)} \t Real part: {re(eigenvalue)}")
         if abs(re(eigenvalue)) < 1E-10:
             return "Center", zeros_classifications["Center"]
         elif re(eigenvalue) > 0:

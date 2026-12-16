@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 from scipy.integrate import solve_ivp
 import math
@@ -68,7 +69,7 @@ class plotter:
         return x_range, y_range      
     
     
-    def draw(self, equations, symbols, pos=(1,1), linetype="arrows", x_range=None, y_range=None):
+    def draw(self, equations, symbols, pos=(1,1), linetype="arrows", x_range=None, y_range=None, title=None):
         if 0 > pos[0] or pos[0] >= self.dim[0] or 0 > pos[1] or pos[1] >= self.dim[1]:
             raise ValueError(f"Position not accepted: {pos}, dimensions: {self.dim}")
 
@@ -80,7 +81,7 @@ class plotter:
              print("One dimensions is work in progress")
 
         elif Ndim == 2:
-            self.draw2D(equations, symbols, pos=pos, linetype=linetype, x_range=x_range, y_range=y_range)
+            self.draw2D(equations, symbols, pos=pos, linetype=linetype, x_range=x_range, y_range=y_range, title=None)
         
         elif Ndim == 3:
             print("Three dimensions is work in progress")
@@ -89,13 +90,15 @@ class plotter:
             raise ValueError(f"Cannot visualize {Ndim} dimensions")
         
 
-    def draw2D(self, equations, symbols, pos=(1,1), linetype="arrows", x_range=None, y_range=None):
+    def draw2D(self, equations, symbols, pos=(1,1), linetype="arrows", x_range=None, y_range=None, title=None):
         zeros = zeroes() 
         z = zeros.getZeros(equations, symbols)
         colors = []
+        zero_labels = []
         for zero in z:
-            _, color = classify_zero(zero, equations, symbols)
-            colors.append(color)        
+            zero_label, color = classify_zero(zero, equations, symbols)
+            colors.append(color)
+            zero_labels.append(zero_label)
 
         x_range_from_zeros, y_range_frome_zeros = self.getRanges(z)
         if x_range == None:
@@ -149,8 +152,18 @@ class plotter:
         self.ax[pos[0], pos[1]].set_ylim(y_range)
         self.ax[pos[0], pos[1]].set_xlabel('x')
         self.ax[pos[0], pos[1]].set_ylabel('y')
-        self.ax[pos[0], pos[1]].set_title('Phase portrait')
-        self.ax[pos[0], pos[1]].grid(True)
+
+
+        unique = dict(zip(zero_labels, colors))  # one entry per label
+        handles = [Line2D([], [], marker='o', linestyle='', color=color, label=label)
+           for label, color in unique.items()]
+        self.ax[pos[0], pos[1]].legend(handles=handles, loc="upper right")
+        
+        if title == None:
+            self.ax[pos[0], pos[1]].set_title('Phase portrait')
+        else:
+            self.ax[pos[0], pos[1]].set_title(title)
+
 
 
     def show(self):
