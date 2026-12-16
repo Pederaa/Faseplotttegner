@@ -4,10 +4,9 @@ import numpy as np
 from scipy.integrate import solve_ivp
 import math
 
-from sympy import lambdify
+from sympy import lambdify, atan2, sin, cos
 from sympy.core.containers import Tuple
 from sympy.core.numbers import Number
-import sympy
 
 from zeroes import zeroes, classify_zero
 import numpy as np
@@ -19,12 +18,7 @@ class plotter:
 
 
     def getRanges(self, zeroes):
-        if len(zeroes) == 0:
-            x_range = [-10, 10]
-            y_range = [-10, 10]
-            return x_range, y_range
-        
-        elif len(zeroes) == 1:
+        if len(zeroes) == 0 or len(zeroes) == 1:
             x_range = [-10, 10]
             y_range = [-10, 10]
             return x_range, y_range
@@ -48,23 +42,18 @@ class plotter:
         x_width = abs(x_range[1] - x_range[0])
         y_width = abs(y_range[1] - y_range[0])
 
-        if x_width > y_width:
-            y_range[0] -= (x_width - y_width)/2
-            y_range[1] += (x_width - y_width)/2
-            y_width = x_width
-        else:
-            x_range[0] -= (y_width - x_width)/2
-            x_range[1] += (y_width - x_width)/2
-            x_width = y_width
-
         margin = 1.4
-        x_range[0] = float(x_range[0])*margin
-        x_range[1] = float(x_range[1])*margin
-        y_range[0] = float(y_range[0])*margin
-        y_range[1] = float(y_range[1])*margin
+        target_width = max(x_width, y_width)*margin
 
-        x_width = abs(x_range[1] - x_range[0])
-        y_width = abs(y_range[1] - y_range[0])
+        y_range[0] -= (target_width - y_width)/2
+        y_range[1] += (target_width - y_width)/2
+
+        x_range[0] -= (target_width - x_width)/2
+        x_range[1] += (target_width - x_width)/2
+
+        # These lines are necessarry to remove sympy-expressions
+        x_range = [float(x_range[0]), float(x_range[1])]
+        y_range = [float(y_range[0]), float(y_range[1])]
 
         return x_range, y_range      
     
@@ -100,11 +89,11 @@ class plotter:
             colors.append(color)
             zero_labels.append(zero_label)
 
-        x_range_from_zeros, y_range_frome_zeros = self.getRanges(z)
+        x_range_from_zeros, y_range_from_zeros = self.getRanges(z)
         if x_range == None:
             x_range = x_range_from_zeros
         if y_range == None:
-            y_range = y_range_frome_zeros
+            y_range = y_range_from_zeros
 
         n = 30
         xGrid, yGrid = np.meshgrid(np.linspace(x_range[0], x_range[1], n), 
@@ -119,6 +108,8 @@ class plotter:
 
         theta = np.atan2(dy, dx)
         length = 1.2
+
+        print(theta)
 
         magnitude = np.sqrt(dx**2 + dy**2)
         dx = np.cos(theta)*length
