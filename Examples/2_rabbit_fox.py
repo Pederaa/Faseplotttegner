@@ -1,5 +1,5 @@
-from plotter import plotter
-from diffEquations import diffEquations
+from phaseplotdrawer.plotter import plotter
+from phaseplotdrawer.diffEquations import diffEquations
 from sympy import symbols, sin
 
 from sympy import sin #Import all 

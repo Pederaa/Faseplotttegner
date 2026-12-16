@@ -1,6 +1,6 @@
 from typing import Iterable
 from sympy import lambdify, FiniteSet, Interval, ProductSet, ImageSet, ComplexRegion, ConditionSet, Naturals, Naturals0, Integers, Reals, Complexes, EmptySet, ConditionSet
-from sympy import diff, Derivative, Matrix, evalf
+from sympy import diff, Matrix, evalf
 from sympy import re, im
 
 from sympy.core.numbers import Zero, Rational

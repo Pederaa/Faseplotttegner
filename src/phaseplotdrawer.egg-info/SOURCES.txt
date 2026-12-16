@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+src/phaseplotdrawer/__init__.py
+src/phaseplotdrawer/diffEquations.py
+src/phaseplotdrawer/plotter.py
+src/phaseplotdrawer/zeroes.py
+src/phaseplotdrawer.egg-info/PKG-INFO
+src/phaseplotdrawer.egg-info/SOURCES.txt
+src/phaseplotdrawer.egg-info/dependency_links.txt
+src/phaseplotdrawer.egg-info/requires.txt
+src/phaseplotdrawer.egg-info/top_level.txt

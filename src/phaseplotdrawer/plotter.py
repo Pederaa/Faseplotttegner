@@ -1,14 +1,10 @@
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
-from scipy.integrate import solve_ivp
-import math
 
-from sympy import lambdify, atan2, sin, cos
-from sympy.core.containers import Tuple
-from sympy.core.numbers import Number
+from sympy import lambdify
 
-from zeroes import zeroes, classify_zero
+from phaseplotdrawer.zeroes import zeroes, classify_zero
 import numpy as np
 
 class plotter:
@@ -108,8 +104,6 @@ class plotter:
 
         theta = np.atan2(dy, dx)
         length = 1.2
-
-        print(theta)
 
         magnitude = np.sqrt(dx**2 + dy**2)
         dx = np.cos(theta)*length
