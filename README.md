@@ -11,24 +11,50 @@ The nonlinsolve-function has some limitations on which systems it can algebraicl
 
 The script prints an error when it is unable to find eqv. points. 
 
-# Running the script
-For running this script, open the 'main.py' script and edit the diffEquations-initialization. It is by default set to:
+# Running the project
+## Requirements
+- Python 3.10 or newer
+- Git (only required for step 1 of the download)
+
+## 1. Download the project
+From github:
+```
+git clone https://github.com/Pederaa/Faseplotttegner
+cd Faseplottegner
+```
+Can also be downloaded as a zip-file and extracted. Remember to open a terminal there. 
+
+
+## 2. Create a virtual environemt
+Technically not necessarry, but generally recomended. Can be created and managed with the 'Python Envoronments' extension, or created with the command: 
 
 ```
-sys = diffEquations(
-    dx = (y-x)*(y+x),
-    dy = x*(x+1)
-)
+python -m venv .venv
 ```
 
-Replace 'dx = ...' and 'dy = ...' with your equations of state, and run the 'main.py' script either in your IDE of choice, or in the terminal with the command 'python3 main.py'. 
+In either case, it needs to be activated. On Linux/macOS:
+```
+source .venv/bin/activate
+```
+
+On Windows:
+```
+.venv\Scripts\Activate.ps1
+```
+
+## 3. Install Dependencies
+Installes numpy, matplotlib and sympy to the venv.
+```
+pip install -e .
+```
+
+# Running an example
+Running any example in the Examples-folder can be done with the command
+```
+python Examples/1_basic_zeros.py
+```
+
+, and replace '1_basic_zeros.py' with the example you want to run. Using tab to autocomplete is recomended. 
 
 
-# Future ideas:
-- Make a high-level structure of the project. Make a config-file and necessarry kwargs
-- Make the script into a pythonpackage that can be easily run by others. 
-- Add a requriements-file that automatically installs dependencies
-- Expand the code to accept 3D systems
-- Expand the code to accept 1D systems
-- Make animations
-- Make the system able to plot mulitple systems at once
+To tweek the examples, or to make your own, you can replace 'dx = ...' and 'dy = ...' with your equations of state, and run the script. 
