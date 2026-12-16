@@ -25,8 +25,7 @@ Replace 'dx = ...' and 'dy = ...' with your equations of state, and run the 'mai
 
 
 # Future ideas:
-- Make a high-lewel structure of the project. Make a config-file and necessarry kwargs
-- Make the script able to classify eqv. points. Should be simple for non-marginaly stable points, linearization should be sufficient according to the [Hartman-Grobman Theorem](https://en.wikipedia.org/wiki/Hartman%E2%80%93Grobman_theorem). For marginally stable ones, it is more difficult. 
+- Make a high-level structure of the project. Make a config-file and necessarry kwargs
 - Make the script into a pythonpackage that can be easily run by others. 
 - Add a requriements-file that automatically installs dependencies
 - Expand the code to accept 3D systems

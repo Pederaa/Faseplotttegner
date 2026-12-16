@@ -8,7 +8,7 @@ from sympy.core.containers import Tuple
 from sympy.core.numbers import Number
 import sympy
 
-from zeroes import zeroes
+from zeroes import zeroes, classify_zero
 import numpy as np
 
 class plotter:
@@ -92,6 +92,10 @@ class plotter:
     def draw2D(self, equations, symbols, pos=(1,1), linetype="arrows", x_range=None, y_range=None):
         zeros = zeroes() 
         z = zeros.getZeros(equations, symbols)
+        colors = []
+        for zero in z:
+            _, color = classify_zero(zero, equations, symbols)
+            colors.append(color)        
 
         x_range_from_zeros, y_range_frome_zeros = self.getRanges(z)
         if x_range == None:
@@ -99,7 +103,7 @@ class plotter:
         if y_range == None:
             y_range = y_range_frome_zeros
 
-        n = 40
+        n = 30
         xGrid, yGrid = np.meshgrid(np.linspace(x_range[0], x_range[1], n), 
                             np.linspace(y_range[0], y_range[1], n)
                     )
@@ -111,7 +115,7 @@ class plotter:
         dy = g(xGrid, yGrid)
 
         theta = np.atan2(dy, dx)
-        length = 1
+        length = 1.2
 
         magnitude = np.sqrt(dx**2 + dy**2)
         dx = np.cos(theta)*length
@@ -122,7 +126,7 @@ class plotter:
         # Draw the graph
         x_zeroes = [float(p[0]) for p in z]
         y_zeroes = [float(p[1]) for p in z]
-        self.ax[pos[0], pos[1]].scatter(x_zeroes, y_zeroes, marker='o', c="Red", s=50)
+        self.ax[pos[0], pos[1]].scatter(x_zeroes, y_zeroes, marker='o', c=colors, s=50)
 
         match linetype:
             case "arrows":
