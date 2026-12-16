@@ -110,7 +110,7 @@ class plotter:
         dx = f(xGrid, yGrid)
         dy = g(xGrid, yGrid)
 
-        theta = np.atan(dy/dx)
+        theta = np.atan2(dy, dx)
         length = 1
 
         magnitude = np.sqrt(dx**2 + dy**2)

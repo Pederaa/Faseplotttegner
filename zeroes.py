@@ -50,7 +50,6 @@ class zeroes(list):
 
 
     def extractPointFromSet(self, setToExtract):
-        print(f"{setToExtract}: {type(setToExtract)}")
         if isinstance(setToExtract, int) or isinstance(setToExtract, float) or isinstance(setToExtract, Zero) or isinstance(setToExtract, Rational) or isinstance(setToExtract, Mul):#  or isinstance(setToExtract, Number):
             return [setToExtract]
         
